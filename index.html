@@ -1860,17 +1860,17 @@
                     <span data-i18n="home.rideType">Choose Your Ride</span>
                 </h3>
                 <div class="ride-types">
-                    <div class="ride-card active" onclick="selectRideType('economy')">
+                    <div class="ride-card active" onclick="selectRideType('economy', this)">
                         <div class="ride-icon">🚕</div>
                         <div class="ride-name" data-i18n="ride.economy">Economy</div>
                         <div class="ride-desc" data-i18n="ride.economyDesc">Standard</div>
                     </div>
-                    <div class="ride-card" onclick="selectRideType('premium')">
+                    <div class="ride-card" onclick="selectRideType('premium', this)">
                         <div class="ride-icon">🚗</div>
                         <div class="ride-name" data-i18n="ride.premium">Premium</div>
                         <div class="ride-desc" data-i18n="ride.premiumDesc">Luxury</div>
                     </div>
-                    <div class="ride-card" onclick="selectRideType('truck')">
+                    <div class="ride-card" onclick="selectRideType('truck', this)">
                         <div class="ride-icon">🚚</div>
                         <div class="ride-name" data-i18n="ride.truck">Truck</div>
                         <div class="ride-desc" data-i18n="ride.truckDesc">Delivery</div>
@@ -1941,9 +1941,9 @@
             </div>
 
             <div class="tab-buttons">
-                <button class="tab-btn active" onclick="filterOrders('active')" data-i18n="orders.active">Active</button>
-                <button class="tab-btn" onclick="filterOrders('completed')" data-i18n="orders.completed">Completed</button>
-                <button class="tab-btn" onclick="filterOrders('cancelled')" data-i18n="orders.cancelled">Cancelled</button>
+                <button class="tab-btn active" onclick="filterOrders('active', this)" data-i18n="orders.active">Active</button>
+                <button class="tab-btn" onclick="filterOrders('completed', this)" data-i18n="orders.completed">Completed</button>
+                <button class="tab-btn" onclick="filterOrders('cancelled', this)" data-i18n="orders.cancelled">Cancelled</button>
             </div>
 
             <div id="ordersList">
@@ -2858,10 +2858,10 @@
         }
 
         // Select Ride Type
-        function selectRideType(type) {
+        function selectRideType(type, el) {
             selectedRideType = type;
             document.querySelectorAll('.ride-card').forEach(card => card.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            if (el) el.classList.add('active');
         }
 
         // Select Region
@@ -2954,9 +2954,9 @@
         }
 
         // Filter Orders
-        function filterOrders(type) {
+        function filterOrders(type, el) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            if (el) el.classList.add('active');
         }
 
         // Open Chat
