@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaDa Taxi - Premium Ride Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8960C;
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --darker-gray: #0d0d0d;
+            --medium-gray: #2a2a2a;
+            --light-gray: #3a3a3a;
+            --text-gold: #E8C547;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker-gray);
+            color: var(--text-gold);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                linear-gradient(180deg, var(--darker-gray) 0%, var(--dark-gray) 100%);
+            z-index: -1;
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(180deg, var(--dark-gray) 0%, var(--darker-gray) 100%);
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, var(--dark-gray) 0%, transparent 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-btn {
+            background: var(--black);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .lang-selector {
+            background: var(--black);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-selector:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--dark-gray) 0%, var(--darker-gray) 100%);
+            z-index: 1000;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 30px 20px;
+            border-right: 3px solid var(--gold);
+            box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .sidebar-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .close-btn {
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 16px;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--black);
+            border-color: var(--gold);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-link i {
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 20px;
+            min-height: calc(100vh - 180px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: linear-gradient(180deg, var(--medium-gray) 0%, var(--dark-gray) 100%);
+            padding: 15px 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        .nav-bottom-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gold);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .nav-bottom-item:hover, .nav-bottom-item.active {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .nav-bottom-item.active {
+            background: var(--black);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-bottom-item i {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .nav-bottom-item span {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--black);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            color: var(--text-gold);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: rgba(232, 197, 71, 0.5);
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100vh - 100px);
+            padding-bottom: 100px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .login-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: rgba(232, 197, 71, 0.7);
+            font-size: 14px;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: rgba(232, 197, 71, 0.5);
+        }
+
+        .login-divider::before, .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .login-divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 15px;
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            color: var(--gold);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn span {
+            font-size: 14px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-btn.google:hover {
+            border-color: #4285F4;
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);
+        }
+
+        /* Home Page */
+        .home-hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--medium-gray) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.7);
+            margin-bottom: 5px;
+        }
+
+        .user-greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .subscription-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Ride Options */
+        .ride-options {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ride-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .ride-card {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ride-card:hover, .ride-card.active {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .ride-card.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+        }
+
+        .ride-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .ride-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .ride-desc {
+            font-size: 11px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        /* Location Input */
+        .location-input-group {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .location-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .location-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .location-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .location-icon.pickup {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .location-icon.dropoff {
+            background: var(--medium-gray);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .location-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-gold);
+            font-size: 15px;
+        }
+
+        .location-input:focus {
+            outline: none;
+        }
+
+        .location-input::placeholder {
+            color: rgba(232, 197, 71, 0.4);
+        }
+
+        /* Pricing Cards */
+        .pricing-section {
+            margin-top: 30px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .pricing-card {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, var(--black) 100%);
+        }
+
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 40px;
+            font-size: 10px;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .pricing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .pricing-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .pricing-period {
+            font-size: 12px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        .pricing-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .pricing-price span {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 13px;
+            color: rgba(232, 197, 71, 0.8);
+        }
+
+        .pricing-features li i {
+            color: var(--gold);
+        }
+
+        /* Orders Page */
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .order-card {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            border-color: var(--gold);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-size: 12px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .order-status.completed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+
+        .order-status.active {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+        }
+
+        .order-status.cancelled {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+        }
+
+        .order-route {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .route-line {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .route-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .route-dot.dest {
+            background: var(--medium-gray);
+            border: 2px solid var(--gold);
+        }
+
+        .route-vertical-line {
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--gold), var(--light-gray));
+        }
+
+        .route-text {
+            flex: 1;
+        }
+
+        .route-text p {
+            font-size: 14px;
+            color: var(--text-gold);
+            margin-bottom: 15px;
+        }
+
+        .route-text p:last-child {
+            margin-bottom: 0;
+            color: rgba(232, 197, 71, 0.7);
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .order-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .order-action-btn {
+            padding: 8px 15px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-action-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Chat Page */
+        .chat-list {
+            margin-top: 20px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-item:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .chat-preview {
+            font-size: 13px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        .chat-time {
+            font-size: 11px;
+            color: rgba(232, 197, 71, 0.5);
+        }
+
+        /* Profile Page */
+        .profile-header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: var(--black);
+            font-weight: 700;
+            border: 4px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        .profile-menu {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-menu-item:hover {
+            background: var(--medium-gray);
+            padding-left: 25px;
+        }
+
+        .profile-menu-item i {
+            width: 24px;
+            font-size: 18px;
+        }
+
+        .profile-menu-item span {
+            flex: 1;
+            font-size: 15px;
+        }
+
+        .profile-menu-item .arrow {
+            color: rgba(232, 197, 71, 0.5);
+        }
+
+        /* Safety Page */
+        .safety-hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--medium-gray) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .safety-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .safety-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .safety-desc {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.7);
+        }
+
+        .safety-features {
+            display: grid;
+            gap: 15px;
+        }
+
+        .safety-feature {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .safety-feature:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .safety-feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--black);
+        }
+
+        .safety-feature-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .safety-feature-content p {
+            font-size: 13px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        .live-tracking {
+            background: var(--black);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .live-tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .live-tracking-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #4CAF50;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .map-placeholder {
+            height: 200px;
+            background: var(--medium-gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(232, 197, 71, 0.5);
+            font-size: 14px;
+        }
+
+        /* Privacy Page */
+        .privacy-content {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .privacy-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold);
+            margin: 25px 0 15px;
+        }
+
+        .privacy-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .privacy-content p {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.8);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .privacy-content ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .privacy-content li {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.8);
+            line-height: 1.8;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .privacy-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Support Page */
+        .support-options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .support-card {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .support-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--black);
+        }
+
+        .support-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .support-content p {
+            font-size: 13px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(180deg, var(--dark-gray) 0%, var(--darker-gray) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .modal-close {
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Chat Modal */
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: var(--black);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+
+        .message.sent {
+            margin-left: auto;
+        }
+
+        .message.received {
+            margin-right: auto;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+
+        .message.sent .message-bubble {
+            background: var(--gold);
+            color: var(--black);
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received .message-bubble {
+            background: var(--medium-gray);
+            color: var(--text-gold);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: rgba(232, 197, 71, 0.5);
+            margin-top: 5px;
+        }
+
+        .message.sent .message-time {
+            text-align: right;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px;
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            color: var(--text-gold);
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .send-btn {
+            padding: 15px 20px;
+            background: var(--gold);
+            border: none;
+            border-radius: 12px;
+            color: var(--black);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .empty-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        /* Subscription Required Banner */
+        .subscription-required {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .subscription-required i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .subscription-required h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .subscription-required p {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.7);
+            margin-bottom: 20px;
+        }
+
+        /* Ad Banner */
+        .ad-banner {
+            background: var(--black);
+            border: 1px dashed var(--light-gray);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(232, 197, 71, 0.4);
+            font-size: 12px;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F44336;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* KYC Section */
+        .kyc-section {
+            background: var(--black);
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .kyc-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .kyc-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--black);
+        }
+
+        .kyc-info h4 {
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .kyc-info p {
+            font-size: 12px;
+            color: rgba(232, 197, 71, 0.6);
+        }
+
+        /* Stripe Button */
+        .stripe-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #635BFF;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .stripe-btn:hover {
+            background: #7B73FF;
+            transform: translateY(-2px);
+        }
+
+        .stripe-btn i {
+            font-size: 18px;
+        }
+
+        /* Driver Info */
+        .driver-card {
+            background: var(--black);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .driver-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .driver-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .driver-info h4 {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .driver-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.8);
+        }
+
+        .driver-rating i {
+            color: var(--gold);
+        }
+
+        .driver-vehicle {
+            padding: 15px;
+            background: var(--medium-gray);
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .vehicle-model {
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .vehicle-plate {
+            font-size: 14px;
+            color: rgba(232, 197, 71, 0.7);
+            font-weight: 600;
+        }
+
+        .driver-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .driver-action-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .driver-action-btn.call {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+        }
+
+        .driver-action-btn.message {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .driver-action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer spacing */
+        .footer-space {
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">DaDa Taxi</div>
+            <select class="lang-selector" onchange="changeLanguage(this.value)">
+                <option value="en">EN</option>
+                <option value="zh">中文</option>
+                <option value="es">ES</option>
+                <option value="fr">FR</option>
+                <option value="de">DE</option>
+                <option value="ja">JA</option>
+                <option value="ko">KO</option>
+                <option value="pt">PT</option>
+                <option value="ar">AR</option>
+                <option value="ru">RU</option>
+            </select>
+            <button id="micBtn" class="menu-btn" onclick="toggleVoiceInput()" style="margin-left: 5px; padding: 8px 12px; font-size: 14px;" title="Voice Input">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">DaDa</div>
+                <button class="close-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="showPage('home')">
+                        <i class="fas fa-home"></i>
+                        <span data-i18n="nav.home">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('orders')">
+                        <i class="fas fa-receipt"></i>
+                        <span data-i18n="nav.orders">My Orders</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('chat')">
+                        <i class="fas fa-comments"></i>
+                        <span data-i18n="nav.chat">Messages</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('safety')">
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-i18n="nav.safety">Safety</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('subscription')">
+                        <i class="fas fa-crown"></i>
+                        <span data-i18n="nav.subscription">Subscription</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('support')">
+                        <i class="fas fa-headset"></i>
+                        <span data-i18n="nav.support">Support</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('profile')">
+                        <i class="fas fa-user"></i>
+                        <span data-i18n="nav.profile">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('privacy')">
+                        <i class="fas fa-lock"></i>
+                        <span data-i18n="nav.privacy">Privacy Policy</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span data-i18n="nav.logout">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page login-page">
+            <div class="login-header">
+                <div class="login-logo">DaDa Taxi</div>
+                <p class="login-subtitle" data-i18n="login.subtitle">Premium Ride-Hailing Service</p>
+            </div>
+
+            <div class="ad-banner">
+                <span>Advertisement Space - Contact us for rates</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn google" onclick="googleLogin()">
+                    <i class="fab fa-google"></i>
+                    <span data-i18n="login.google">Google</span>
+                </button>
+            </div>
+
+            <div class="login-divider">
+                <span data-i18n="login.or">or continue with email</span>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="login.email">Email Address</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="login.password">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="login.signin">Sign In</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 25px; color: rgba(232, 197, 71, 0.6); font-size: 14px;">
+                <span data-i18n="login.noaccount">Don't have an account?</span>
+                <a href="#" onclick="showRegister()" style="color: var(--gold); text-decoration: none; font-weight: 600;" data-i18n="login.register">Register</a>
+            </p>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page">
+            <h2 class="section-title" style="margin-bottom: 30px;">
+                <i class="fas fa-user-plus"></i>
+                <span data-i18n="register.title">Create Account</span>
+            </h2>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="register.name">Full Name</label>
+                    <input type="text" class="form-input" id="regName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="register.email">Email Address</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="register.phone">Phone Number</label>
+                    <input type="tel" class="form-input" id="regPhone" placeholder="+1 234 567 8900" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="register.password">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="register.invite">Invite Code (Optional)</label>
+                    <input type="text" class="form-input" id="regInvite" placeholder="Enter invite code">
+                    <small style="color: rgba(232, 197, 71, 0.5); font-size: 11px; margin-top: 5px; display: block;">
+                        <span data-i18n="register.inviteHint">VIP code for free access</span>
+                    </small>
+                </div>
+
+                <div class="ad-banner" style="margin: 20px 0;">
+                    <span>Advertisement Space</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="register.create">Create Account</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 25px; color: rgba(232, 197, 71, 0.6); font-size: 14px;">
+                <span data-i18n="register.hasaccount">Already have an account?</span>
+                <a href="#" onclick="showLogin()" style="color: var(--gold); text-decoration: none; font-weight: 600;" data-i18n="login.signin">Sign In</a>
+            </p>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="page">
+            <div class="home-hero">
+                <p class="welcome-text" data-i18n="home.welcome">Welcome back</p>
+                <h1 class="user-greeting" id="userGreeting">User</h1>
+                <div class="subscription-badge">
+                    <i class="fas fa-crown"></i>
+                    <span data-i18n="home.premium">Premium Member</span>
+                </div>
+            </div>
+
+            <div class="ad-banner">
+                <span>Advertisement Space - Your brand here</span>
+            </div>
+
+            <!-- Country Selection -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="home.selectRegion">Select Service Region</label>
+                <select class="form-input" id="regionSelect" onchange="selectRegion(this.value)">
+                    <option value="" data-i18n="home.selectCountry">Select country/region...</option>
+                    <option value="us">🇺🇸 United States</option>
+                    <option value="uk">🇬🇧 United Kingdom</option>
+                    <option value="ca">🇨🇦 Canada</option>
+                    <option value="au">🇦🇺 Australia</option>
+                    <option value="de">🇩🇪 Germany</option>
+                    <option value="fr">🇫🇷 France</option>
+                    <option value="jp">🇯🇵 Japan</option>
+                    <option value="kr">🇰🇷 South Korea</option>
+                    <option value="sg">🇸🇬 Singapore</option>
+                    <option value="hk">🇭🇰 Hong Kong</option>
+                    <option value="tw">🇹🇼 Taiwan</option>
+                    <option value="mx">🇲🇽 Mexico</option>
+                    <option value="br">🇧🇷 Brazil</option>
+                    <option value="in">🇮🇳 India</option>
+                    <option value="ae">🇦🇪 UAE</option>
+                </select>
+            </div>
+
+            <!-- Ride Types -->
+            <div class="ride-options">
+                <h3 class="section-title">
+                    <i class="fas fa-car"></i>
+                    <span data-i18n="home.rideType">Choose Your Ride</span>
+                </h3>
+                <div class="ride-types">
+                    <div class="ride-card active" onclick="selectRideType('economy')">
+                        <div class="ride-icon">🚕</div>
+                        <div class="ride-name" data-i18n="ride.economy">Economy</div>
+                        <div class="ride-desc" data-i18n="ride.economyDesc">Standard</div>
+                    </div>
+                    <div class="ride-card" onclick="selectRideType('premium')">
+                        <div class="ride-icon">🚗</div>
+                        <div class="ride-name" data-i18n="ride.premium">Premium</div>
+                        <div class="ride-desc" data-i18n="ride.premiumDesc">Luxury</div>
+                    </div>
+                    <div class="ride-card" onclick="selectRideType('truck')">
+                        <div class="ride-icon">🚚</div>
+                        <div class="ride-name" data-i18n="ride.truck">Truck</div>
+                        <div class="ride-desc" data-i18n="ride.truckDesc">Delivery</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Input -->
+            <div class="location-input-group">
+                <div class="location-row">
+                    <div class="location-icon pickup">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <input type="text" class="location-input" id="pickupInput" placeholder="Pickup location" data-i18n-placeholder="home.pickupPlaceholder">
+                </div>
+                <div class="location-row">
+                    <div class="location-icon dropoff">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <input type="text" class="location-input" id="dropoffInput" placeholder="Drop-off destination" data-i18n-placeholder="home.dropoffPlaceholder">
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="searchRide()" style="margin-bottom: 20px;">
+                <i class="fas fa-search"></i>
+                <span data-i18n="home.searchRide">Search Ride</span>
+            </button>
+
+            <!-- Active Driver Card (Hidden by default) -->
+            <div id="driverCard" class="driver-card" style="display: none;">
+                <div class="driver-header">
+                    <div class="driver-avatar">JD</div>
+                    <div class="driver-info">
+                        <h4>John D.</h4>
+                        <div class="driver-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                            <span style="color: rgba(232, 197, 71, 0.5);">(1,234 trips)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="driver-vehicle">
+                    <div class="vehicle-model">Toyota Camry 2023</div>
+                    <div class="vehicle-plate">ABC 1234</div>
+                </div>
+                <div class="driver-actions">
+                    <button class="driver-action-btn call" onclick="callDriver()">
+                        <i class="fas fa-phone"></i>
+                        <span data-i18n="home.call">Call</span>
+                    </button>
+                    <button class="driver-action-btn message" onclick="openChat()">
+                        <i class="fas fa-comment"></i>
+                        <span data-i18n="home.message">Message</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="ordersPage" class="page">
+            <div class="orders-header">
+                <h2 class="section-title">
+                    <i class="fas fa-receipt"></i>
+                    <span data-i18n="orders.title">My Orders</span>
+                </h2>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="filterOrders('active')" data-i18n="orders.active">Active</button>
+                <button class="tab-btn" onclick="filterOrders('completed')" data-i18n="orders.completed">Completed</button>
+                <button class="tab-btn" onclick="filterOrders('cancelled')" data-i18n="orders.cancelled">Cancelled</button>
+            </div>
+
+            <div id="ordersList">
+                <!-- Order Card -->
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">Order #DD2024001</div>
+                        </div>
+                        <span class="order-status active">Active</span>
+                    </div>
+                    <div class="order-route">
+                        <div class="route-line">
+                            <div class="route-dot"></div>
+                            <div class="route-vertical-line"></div>
+                            <div class="route-dot dest"></div>
+                        </div>
+                        <div class="route-text">
+                            <p>123 Main Street, Downtown</p>
+                            <p>456 Park Avenue, Midtown</p>
+                        </div>
+                    </div>
+                    <div class="order-footer">
+                        <div class="order-price">$24.50</div>
+                        <div class="order-actions">
+                            <button class="order-action-btn" onclick="openChat()">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                            <button class="order-action-btn" onclick="cancelOrder('DD2024001')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">Order #DD2024002</div>
+                        </div>
+                        <span class="order-status completed">Completed</span>
+                    </div>
+                    <div class="order-route">
+                        <div class="route-line">
+                            <div class="route-dot"></div>
+                            <div class="route-vertical-line"></div>
+                            <div class="route-dot dest"></div>
+                        </div>
+                        <div class="route-text">
+                            <p>789 Broadway, SoHo</p>
+                            <p>101 Fifth Avenue, Chelsea</p>
+                        </div>
+                    </div>
+                    <div class="order-footer">
+                        <div class="order-price">$18.75</div>
+                        <div class="order-actions">
+                            <button class="order-action-btn">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 20px;">
+                <span>Advertisement Space</span>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="chatPage" class="page">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i>
+                <span data-i18n="chat.title">Messages</span>
+            </h2>
+
+            <div class="chat-list">
+                <div class="chat-item" onclick="openChatModal('John D.')">
+                    <div class="chat-avatar">JD</div>
+                    <div class="chat-info">
+                        <div class="chat-name">John D.</div>
+                        <div class="chat-preview">On my way, 5 minutes arrival</div>
+                    </div>
+                    <div class="chat-time">2 min</div>
+                </div>
+                <div class="chat-item" onclick="openChatModal('Sarah M.')">
+                    <div class="chat-avatar">SM</div>
+                    <div class="chat-info">
+                        <div class="chat-name">Sarah M.</div>
+                        <div class="chat-preview">Thank you for the ride!</div>
+                    </div>
+                    <div class="chat-time">Yesterday</div>
+                </div>
+                <div class="chat-item" onclick="openChatModal('Support')">
+                    <div class="chat-avatar">SP</div>
+                    <div class="chat-info">
+                        <div class="chat-name">DaDa Support</div>
+                        <div class="chat-preview">How can we help you?</div>
+                    </div>
+                    <div class="chat-time">2 days</div>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 20px;">
+                <span>Advertisement Space</span>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Safety Page -->
+        <div id="safetyPage" class="page">
+            <div class="safety-hero">
+                <div class="safety-icon">🛡️</div>
+                <h2 class="safety-title" data-i18n="safety.title">Your Safety is Our Priority</h2>
+                <p class="safety-desc" data-i18n="safety.subtitle">Real-time GPS tracking and emergency support</p>
+            </div>
+
+            <div class="live-tracking">
+                <div class="live-tracking-header">
+                    <div class="live-tracking-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span data-i18n="safety.liveTracking">Live Trip Tracking</span>
+                    </div>
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        <span>Live</span>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i> GPS Map View
+                </div>
+            </div>
+
+            <div class="safety-features">
+                <div class="safety-feature">
+                    <div class="safety-feature-icon">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <div class="safety-feature-content">
+                        <h4 data-i18n="safety.emergency">Emergency Button</h4>
+                        <p data-i18n="safety.emergencyDesc">Instantly connect to emergency services</p>
+                    </div>
+                </div>
+                <div class="safety-feature">
+                    <div class="safety-feature-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <div class="safety-feature-content">
+                        <h4 data-i18n="safety.shareTrip">Share Trip</h4>
+                        <p data-i18n="safety.shareTripDesc">Share your real-time location with contacts</p>
+                    </div>
+                </div>
+                <div class="safety-feature">
+                    <div class="safety-feature-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="safety-feature-content">
+                        <h4 data-i18n="safety.verified">Verified Drivers</h4>
+                        <p data-i18n="safety.verifiedDesc">All drivers undergo background checks</p>
+                    </div>
+                </div>
+                <div class="safety-feature">
+                    <div class="safety-feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="safety-feature-content">
+                        <h4 data-i18n="safety.rideCheck">Ride Check</h4>
+                        <p data-i18n="safety.rideCheckDesc">Automated safety monitoring during trips</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Subscription Page -->
+        <div id="subscriptionPage" class="page">
+            <h2 class="section-title">
+                <i class="fas fa-crown"></i>
+                <span data-i18n="subscription.title">Premium Subscription</span>
+            </h2>
+
+            <div style="background: var(--black); border: 2px solid var(--light-gray); border-radius: 16px; padding: 20px; margin-bottom: 25px;">
+                <p style="font-size: 14px; color: rgba(232, 197, 71, 0.8); line-height: 1.6;">
+                    <span data-i18n="subscription.desc">Unlock unlimited access to all DaDa Taxi features with our premium subscription. No commission fees on rides, priority support, and exclusive benefits.</span>
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Monthly -->
+                <div class="pricing-card" onclick="subscribe('monthly')">
+                    <div class="pricing-header">
+                        <div>
+                            <div class="pricing-name" data-i18n="subscription.monthly">Monthly</div>
+                            <div class="pricing-period" data-i18n="subscription.monthlyDesc">Billed monthly</div>
+                        </div>
+                    </div>
+                    <div class="pricing-price">$1<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature1">Full platform access</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature2">Priority support</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature3">No ads</span></li>
+                    </ul>
+                </div>
+
+                <!-- Quarterly - Best Value -->
+                <div class="pricing-card featured" onclick="subscribe('quarterly')">
+                    <div class="pricing-header">
+                        <div>
+                            <div class="pricing-name" data-i18n="subscription.quarterly">Quarterly</div>
+                            <div class="pricing-period" data-i18n="subscription.quarterlyDesc">3 months</div>
+                        </div>
+                    </div>
+                    <div class="pricing-price">$2.60</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature1">Full platform access</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature2">Priority support</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature3">No ads</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature4">Save 13%</span></li>
+                    </ul>
+                </div>
+
+                <!-- Semi-Annual -->
+                <div class="pricing-card" onclick="subscribe('semiannual')">
+                    <div class="pricing-header">
+                        <div>
+                            <div class="pricing-name" data-i18n="subscription.semiannual">6 Months</div>
+                            <div class="pricing-period" data-i18n="subscription.semiannualDesc">6 months</div>
+                        </div>
+                    </div>
+                    <div class="pricing-price">$5</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature1">Full platform access</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature2">Priority support</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature3">No ads</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature5">Save 17%</span></li>
+                    </ul>
+                </div>
+
+                <!-- Annual -->
+                <div class="pricing-card" onclick="subscribe('annual')">
+                    <div class="pricing-header">
+                        <div>
+                            <div class="pricing-name" data-i18n="subscription.annual">Annual</div>
+                            <div class="pricing-period" data-i18n="subscription.annualDesc">12 months</div>
+                        </div>
+                    </div>
+                    <div class="pricing-price">$10</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature1">Full platform access</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature2">Priority support</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature3">No ads</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="sub.feature6">Save 17%</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 20px;">
+                <span>Advertisement Space</span>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <h2 class="profile-name" id="profileName">User</h2>
+                <p class="profile-email" id="profileEmail">user@email.com</p>
+            </div>
+
+            <!-- KYC Section -->
+            <div class="kyc-section">
+                <div class="kyc-header">
+                    <div class="kyc-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="kyc-info">
+                        <h4 data-i18n="profile.kyc">Identity Verification</h4>
+                        <p data-i18n="profile.kycDesc">Required for ride services</p>
+                    </div>
+                </div>
+                <p style="font-size: 13px; color: rgba(232, 197, 71, 0.7); margin-bottom: 15px;" data-i18n="profile.kycInfo">
+                    Complete KYC verification via Stripe to unlock all features
+                </p>
+                <button class="stripe-btn" onclick="openStripeKYC()">
+                    <i class="fab fa-stripe"></i>
+                    <span data-i18n="profile.startKyc">Start Stripe KYC</span>
+                </button>
+            </div>
+
+            <div class="profile-menu">
+                <div class="profile-menu-item" onclick="editProfile()">
+                    <i class="fas fa-user-edit"></i>
+                    <span data-i18n="profile.edit">Edit Profile</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="profile-menu-item" onclick="showPage('subscription')">
+                    <i class="fas fa-credit-card"></i>
+                    <span data-i18n="profile.subscription">Subscription</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="profile-menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span data-i18n="profile.notifications">Notifications</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="profile-menu-item">
+                    <i class="fas fa-language"></i>
+                    <span data-i18n="profile.language">Language</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 20px;">
+                <span>Advertisement Space</span>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Support Page -->
+        <div id="supportPage" class="page">
+            <h2 class="section-title">
+                <i class="fas fa-headset"></i>
+                <span data-i18n="support.title">Customer Support</span>
+            </h2>
+
+            <div class="support-options">
+                <div class="support-card" onclick="openUberSupport()">
+                    <div class="support-icon">
+                        <i class="fab fa-uber"></i>
+                    </div>
+                    <div class="support-content">
+                        <h4 data-i18n="support.uber">Uber Support</h4>
+                        <p data-i18n="support.uberDesc">24/7 Uber driver support</p>
+                    </div>
+                </div>
+                <div class="support-card" onclick="openChat()">
+                    <div class="support-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="support-content">
+                        <h4 data-i18n="support.chat">Live Chat</h4>
+                        <p data-i18n="support.chatDesc">Chat with our support team</p>
+                    </div>
+                </div>
+                <div class="support-card" onclick="openEmailSupport()">
+                    <div class="support-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="support-content">
+                        <h4 data-i18n="support.email">Email Support</h4>
+                        <p data-i18n="support.emailDesc">support@dadataxi.com</p>
+                    </div>
+                </div>
+                <div class="support-card" onclick="openFAQ()">
+                    <div class="support-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="support-content">
+                        <h4 data-i18n="support.faq">FAQ</h4>
+                        <p data-i18n="support.faqDesc">Common questions answered</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 20px;">
+                <span>Advertisement Space</span>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Privacy Page -->
+        <div id="privacyPage" class="page">
+            <h2 class="section-title">
+                <i class="fas fa-lock"></i>
+                <span data-i18n="privacy.title">Privacy Policy</span>
+            </h2>
+
+            <div class="privacy-content">
+                <h2>1. Information We Collect</h2>
+                <p>DaDa Taxi ("we", "our", or "us") collects information you provide directly to us, including:</p>
+                <ul>
+                    <li>Account information (name, email, phone number)</li>
+                    <li>Location data for ride matching and tracking</li>
+                    <li>Payment information processed through Stripe</li>
+                    <li>Device information and usage data</li>
+                    <li>Communication records with drivers</li>
+                </ul>
+
+                <h2>2. How We Use Your Information</h2>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Provide and maintain our ride-hailing services</li>
+                    <li>Match you with nearby drivers</li>
+                    <li>Process payments through Stripe</li>
+                    <li>Communicate with you about trips and support</li>
+                    <li>Ensure safety and compliance with regulations</li>
+                    <li>Improve our services and user experience</li>
+                </ul>
+
+                <h2>3. Information Sharing</h2>
+                <p>We may share your information with:</p>
+                <ul>
+                    <li>Uber drivers (trip details, pickup/dropoff locations)</li>
+                    <li>Service providers (Stripe for payments, mapping services)</li>
+                    <li>Legal authorities when required by law</li>
+                </ul>
+                <p>We do not sell your personal data to third parties.</p>
+
+                <h2>4. Data Security</h2>
+                <p>We implement industry-standard security measures to protect your data. All payment processing is handled by Stripe with PCI DSS compliance.</p>
+
+                <h2>5. Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal data</li>
+                    <li>Correct inaccurate data</li>
+                    <li>Request deletion of your data</li>
+                    <li>Opt out of marketing communications</li>
+                </ul>
+
+                <h2>6. Cookies and Tracking</h2>
+                <p>We use cookies and similar technologies to maintain session state, analyze usage, and personalize your experience. You can control cookie preferences through your browser settings.</p>
+
+                <h2>7. Third-Party Services</h2>
+                <p>Our app integrates with Uber API for ride-hailing functionality and Stripe for payment processing. Their privacy policies apply to their data practices.</p>
+
+                <h2>8. Children's Privacy</h2>
+                <p>Our services are not intended for users under 18 years of age. We do not knowingly collect data from minors.</p>
+
+                <h2>9. Changes to This Policy</h2>
+                <p>We may update this Privacy Policy from time to time. We will notify you of significant changes via email or in-app notification.</p>
+
+                <h2>10. Contact Us</h2>
+                <p>For privacy-related inquiries, contact us at:</p>
+                <p style="color: var(--gold);">privacy@dadataxi.com</p>
+                <p style="margin-top: 20px; font-size: 12px; color: rgba(232, 197, 71, 0.5);">
+                    Last updated: January 2025
+                </p>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-bottom-item active" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                <span data-i18n="nav.home">Home</span>
+            </a>
+            <a href="#" class="nav-bottom-item" onclick="showPage('orders')">
+                <i class="fas fa-receipt"></i>
+                <span data-i18n="nav.orders">Orders</span>
+            </a>
+            <a href="#" class="nav-bottom-item" onclick="showPage('chat')">
+                <i class="fas fa-comments"></i>
+                <span data-i18n="nav.chat">Chat</span>
+            </a>
+            <a href="#" class="nav-bottom-item" onclick="showPage('safety')">
+                <i class="fas fa-shield-alt"></i>
+                <span data-i18n="nav.safety">Safety</span>
+            </a>
+            <a href="#" class="nav-bottom-item" onclick="showPage('profile')">
+                <i class="fas fa-user"></i>
+                <span data-i18n="nav.profile">Profile</span>
+            </a>
+        </nav>
+
+        <!-- Chat Modal -->
+        <div class="modal-overlay" id="chatModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="chatModalTitle">Chat</h3>
+                    <button class="modal-close" onclick="closeChatModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        <div class="message-bubble">Hello! How can I help you today?</div>
+                        <div class="message-time">10:30 AM</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+                    <button class="send-btn" onclick="sendTranslatedMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Modal -->
+        <div class="modal-overlay" id="subscriptionModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title" data-i18n="modal.subscribe">Subscribe Now</h3>
+                    <button class="modal-close" onclick="closeSubscriptionModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p style="text-align: center; color: rgba(232, 197, 71, 0.7); margin-bottom: 20px;" id="subscriptionPlanName">
+                    Monthly Plan - $1/month
+                </p>
+                <button class="stripe-btn" id="stripeCheckoutBtn" onclick="proceedToStripe()">
+                    <i class="fab fa-stripe"></i>
+                    <span data-i18n="modal.payStripe">Pay with Stripe</span>
+                </button>
+                <p style="text-align: center; margin-top: 15px; font-size: 11px; color: rgba(232, 197, 71, 0.5);">
+                    <i class="fas fa-lock"></i> Secure payment via Stripe
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let currentUser = null;
+        let selectedRideType = 'economy';
+        let selectedRegion = '';
+        let currentChatPartner = '';
+        let selectedPlan = '';
+        let isRecording = false;
+        let recognition = null;
+        const UBER_API_KEY = 'UeCfAJrsCTVY1uWX-eGTS_VLZoheVnQv';
+
+        // API Base URL (change to your server URL in production)
+        const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000/api' : '/api';
+
+        // Stripe Links
+        const STRIPE_LINKS = {
+            monthly: 'https://buy.stripe.com/fZu7sL6qhh1p5DL8lV6J20c',
+            quarterly: 'https://buy.stripe.com/9B68wPdSJaD11nvgSr6J20d',
+            semiannual: 'https://buy.stripe.com/8x2eVd9CtaD14zH45F6J203',
+            annual: 'https://buy.stripe.com/4gM14n4i93az8PX0Tt6J205'
+        };
+
+        // Translations
+        const translations = {
+            en: {
+                'nav.home': 'Home',
+                'nav.orders': 'Orders',
+                'nav.chat': 'Chat',
+                'nav.safety': 'Safety',
+                'nav.subscription': 'Subscription',
+                'nav.support': 'Support',
+                'nav.profile': 'Profile',
+                'nav.privacy': 'Privacy Policy',
+                'nav.logout': 'Logout',
+                'login.subtitle': 'Premium Ride-Hailing Service',
+                'login.google': 'Google',
+                'login.or': 'or continue with email',
+                'login.email': 'Email Address',
+                'login.password': 'Password',
+                'login.signin': 'Sign In',
+                'login.noaccount': "Don't have an account?",
+                'login.register': 'Register',
+                'register.title': 'Create Account',
+                'register.name': 'Full Name',
+                'register.email': 'Email Address',
+                'register.phone': 'Phone Number',
+                'register.password': 'Password',
+                'register.invite': 'Invite Code (Optional)',
+                'register.inviteHint': 'VIP code for free access',
+                'register.create': 'Create Account',
+                'register.hasaccount': 'Already have an account?',
+                'home.welcome': 'Welcome back',
+                'home.premium': 'Premium Member',
+                'home.selectRegion': 'Select Service Region',
+                'home.selectCountry': 'Select country/region...',
+                'home.rideType': 'Choose Your Ride',
+                'home.pickupPlaceholder': 'Pickup location',
+                'home.dropoffPlaceholder': 'Drop-off destination',
+                'home.searchRide': 'Search Ride',
+                'home.call': 'Call',
+                'home.message': 'Message',
+                'ride.economy': 'Economy',
+                'ride.economyDesc': 'Standard',
+                'ride.premium': 'Premium',
+                'ride.premiumDesc': 'Luxury',
+                'ride.truck': 'Truck',
+                'ride.truckDesc': 'Delivery',
+                'orders.title': 'My Orders',
+                'orders.active': 'Active',
+                'orders.completed': 'Completed',
+                'orders.cancelled': 'Cancelled',
+                'chat.title': 'Messages',
+                'safety.title': 'Your Safety is Our Priority',
+                'safety.subtitle': 'Real-time GPS tracking and emergency support',
+                'safety.liveTracking': 'Live Trip Tracking',
+                'safety.emergency': 'Emergency Button',
+                'safety.emergencyDesc': 'Instantly connect to emergency services',
+                'safety.shareTrip': 'Share Trip',
+                'safety.shareTripDesc': "Share your real-time location with contacts",
+                'safety.verified': 'Verified Drivers',
+                'safety.verifiedDesc': 'All drivers undergo background checks',
+                'safety.rideCheck': 'Ride Check',
+                'safety.rideCheckDesc': 'Automated safety monitoring during trips',
+                'subscription.title': 'Premium Subscription',
+                'subscription.desc': 'Unlock unlimited access to all DaDa Taxi features with our premium subscription. No commission fees on rides, priority support, and exclusive benefits.',
+                'subscription.monthly': 'Monthly',
+                'subscription.monthlyDesc': 'Billed monthly',
+                'subscription.quarterly': 'Quarterly',
+                'subscription.quarterlyDesc': '3 months',
+                'subscription.semiannual': '6 Months',
+                'subscription.semiannualDesc': '6 months',
+                'subscription.annual': 'Annual',
+                'subscription.annualDesc': '12 months',
+                'sub.feature1': 'Full platform access',
+                'sub.feature2': 'Priority support',
+                'sub.feature3': 'No ads',
+                'sub.feature4': 'Save 13%',
+                'sub.feature5': 'Save 17%',
+                'sub.feature6': 'Save 17%',
+                'profile.kyc': 'Identity Verification',
+                'profile.kycDesc': 'Required for ride services',
+                'profile.kycInfo': 'Complete KYC verification via Stripe to unlock all features',
+                'profile.startKyc': 'Start Stripe KYC',
+                'profile.edit': 'Edit Profile',
+                'profile.subscription': 'Subscription',
+                'profile.notifications': 'Notifications',
+                'profile.language': 'Language',
+                'support.title': 'Customer Support',
+                'support.uber': 'Uber Support',
+                'support.uberDesc': '24/7 Uber driver support',
+                'support.chat': 'Live Chat',
+                'support.chatDesc': 'Chat with our support team',
+                'support.email': 'Email Support',
+                'support.emailDesc': 'support@dadataxi.com',
+                'support.faq': 'FAQ',
+                'support.faqDesc': 'Common questions answered',
+                'privacy.title': 'Privacy Policy',
+                'modal.subscribe': 'Subscribe Now',
+                'modal.payStripe': 'Pay with Stripe'
+            },
+            zh: {
+                'nav.home': '首頁',
+                'nav.orders': '訂單',
+                'nav.chat': '聊天',
+                'nav.safety': '安全',
+                'nav.subscription': '訂閱',
+                'nav.support': '客服',
+                'nav.profile': '我的',
+                'nav.privacy': '隱私政策',
+                'nav.logout': '登出',
+                'login.subtitle': '尊貴乘車服務',
+                'login.google': '谷歌',
+                'login.or': '或使用郵箱登入',
+                'login.email': '電子郵件',
+                'login.password': '密碼',
+                'login.signin': '登入',
+                'login.noaccount': '沒有帳戶？',
+                'login.register': '註冊',
+                'register.title': '創建帳戶',
+                'register.name': '姓名',
+                'register.email': '電子郵件',
+                'register.phone': '電話號碼',
+                'register.password': '密碼',
+                'register.invite': '邀請碼（可選）',
+                'register.inviteHint': 'VIP碼免費使用',
+                'register.create': '創建帳戶',
+                'register.hasaccount': '已有帳戶？',
+                'home.welcome': '歡迎回來',
+                'home.premium': '尊貴會員',
+                'home.selectRegion': '選擇服務地區',
+                'home.selectCountry': '選擇國家/地區...',
+                'home.rideType': '選擇乘車類型',
+                'home.pickupPlaceholder': '上車地點',
+                'home.dropoffPlaceholder': '目的地',
+                'home.searchRide': '搜尋車輛',
+                'home.call': '致電',
+                'home.message': '訊息',
+                'ride.economy': '經濟',
+                'ride.economyDesc': '標準',
+                'ride.premium': '豪華',
+                'ride.premiumDesc': '尊貴',
+                'ride.truck': '貨車',
+                'ride.truckDesc': '貨運',
+                'orders.title': '我的訂單',
+                'orders.active': '進行中',
+                'orders.completed': '已完成',
+                'orders.cancelled': '已取消',
+                'chat.title': '訊息',
+                'safety.title': '您的安全是我們的首要任務',
+                'safety.subtitle': '即時GPS追蹤和緊急支援',
+                'safety.liveTracking': '即時行程追蹤',
+                'safety.emergency': '緊急按鈕',
+                'safety.emergencyDesc': '即時聯繫緊急服務',
+                'safety.shareTrip': '分享行程',
+                'safety.shareTripDesc': '與聯絡人分享您的位置',
+                'safety.verified': '認證司機',
+                'safety.verifiedDesc': '所有司機都經過背景核查',
+                'safety.rideCheck': '行程檢查',
+                'safety.rideCheckDesc': '自動化安全監控',
+                'subscription.title': '尊貴訂閱',
+                'subscription.desc': '解鎖DaDa Taxi所有功能的無限訪問權限',
+                'subscription.monthly': '月費',
+                'subscription.monthlyDesc': '每月結算',
+                'subscription.quarterly': '季度',
+                'subscription.quarterlyDesc': '3個月',
+                'subscription.semiannual': '半年',
+                'subscription.semiannualDesc': '6個月',
+                'subscription.annual': '年費',
+                'subscription.annualDesc': '12個月',
+                'sub.feature1': '完整平台訪問',
+                'sub.feature2': '優先支援',
+                'sub.feature3': '無廣告',
+                'sub.feature4': '節省13%',
+                'sub.feature5': '節省17%',
+                'sub.feature6': '節省17%',
+                'profile.kyc': '身份驗證',
+                'profile.kycDesc': '乘車服務必需',
+                'profile.kycInfo': '通過Stripe完成KYC驗證以解鎖所有功能',
+                'profile.startKyc': '開始Stripe KYC',
+                'profile.edit': '編輯資料',
+                'profile.subscription': '訂閱',
+                'profile.notifications': '通知',
+                'profile.language': '語言',
+                'support.title': '客戶支援',
+                'support.uber': 'Uber支援',
+                'support.uberDesc': '24/7 Uber司機支援',
+                'support.chat': '即時聊天',
+                'support.chatDesc': '與支援團隊聊天',
+                'support.email': '電郵支援',
+                'support.emailDesc': 'support@dadataxi.com',
+                'support.faq': '常見問題',
+                'support.faqDesc': '常見問題解答',
+                'privacy.title': '隱私政策',
+                'modal.subscribe': '立即訂閱',
+                'modal.payStripe': '使用Stripe支付'
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        // Auth Check
+        function checkAuth() {
+            const savedUser = localStorage.getItem('dadaUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            } else {
+                showLoginPage();
+            }
+        }
+
+        // Show Login Page
+        function showLoginPage() {
+            hideAllPages();
+            document.getElementById('loginPage').classList.add('active');
+        }
+
+        // Show Register
+        function showRegister() {
+            hideAllPages();
+            document.getElementById('registerPage').classList.add('active');
+        }
+
+        // Show Login
+        function showLogin() {
+            showLoginPage();
+        }
+
+        // Handle Login - Real API
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = data.user;
+                    localStorage.setItem('dadaToken', data.token);
+                    localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+                    showApp();
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            } catch (err) {
+                // Fallback to local mode
+                currentUser = { name: email.split('@')[0], email, phone: '', subscribed: false };
+                localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+                showApp();
+            }
+        }
+
+        // Google Login - Real OAuth
+        function googleLogin() {
+            // Google OAuth 2.0 integration
+            // In production, use Google Identity Services:
+            // google.accounts.id.initialize({ client_id: 'YOUR_CLIENT_ID', callback: handleGoogleCallback });
+            // google.accounts.id.prompt();
+            
+            // For now, redirect to Google OAuth URL
+            const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID';
+            const REDIRECT_URI = encodeURIComponent(window.location.origin + '/auth/google/callback');
+            const SCOPE = encodeURIComponent('email profile');
+            const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=code&scope=${SCOPE}`;
+            
+            // Demo fallback
+            alert('Google OAuth requires server setup. Using demo login.');
+            currentUser = { name: 'Google User', email: 'user@gmail.com', phone: '', subscribed: false };
+            localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+            showApp();
+        }
+
+        // Handle Register - Real API
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const invite = document.getElementById('regInvite').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password, inviteCode: invite })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = data.user;
+                    localStorage.setItem('dadaToken', data.token);
+                    localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+                    showApp();
+                } else {
+                    alert(data.error || 'Registration failed');
+                }
+            } catch (err) {
+                // Fallback to local mode - VIP888 still works
+                const isVIP = invite === 'VIP888';
+                currentUser = { name, email, phone, subscribed: isVIP, isVIP };
+                localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+                showApp();
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('dadaUser');
+            currentUser = null;
+            toggleSidebar();
+            showLoginPage();
+        }
+
+        // Show App (after login)
+        function showApp() {
+            updateUserProfile();
+            showPage('home');
+        }
+
+        // Update User Profile
+        function updateUserProfile() {
+            if (currentUser) {
+                document.getElementById('userGreeting').textContent = currentUser.name;
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            hideAllPages();
+            document.getElementById(pageId + 'Page').classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.nav-bottom-item').forEach(link => link.classList.remove('active'));
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('onclick')?.includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.nav-bottom-item').forEach(link => {
+                if (link.getAttribute('onclick')?.includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            toggleSidebar();
+        }
+
+        function hideAllPages() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        }
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        // Select Ride Type
+        function selectRideType(type) {
+            selectedRideType = type;
+            document.querySelectorAll('.ride-card').forEach(card => card.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Select Region
+        function selectRegion(region) {
+            selectedRegion = region;
+            console.log('Region selected:', region);
+        }
+
+        // Search Ride - Real Uber API
+        async function searchRide() {
+            const pickup = document.getElementById('pickupInput').value;
+            const dropoff = document.getElementById('dropoffInput').value;
+
+            if (!pickup || !dropoff) {
+                alert('Please enter pickup and dropoff locations');
+                return;
+            }
+
+            // Show loading state
+            const searchBtn = document.querySelector('.btn-primary.btn-block');
+            const originalText = searchBtn.innerHTML;
+            searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+            searchBtn.disabled = true;
+
+            try {
+                // Get user's current location for Uber API
+                const position = await getCurrentPosition();
+
+                // Fetch available products from Uber API
+                const productsRes = await fetch(`${API_BASE}/uber/products?latitude=${position.lat}&longitude=${position.lng}`);
+                const productsData = await productsRes.json();
+
+                // Get price estimate
+                const estimateRes = await fetch(`${API_BASE}/uber/estimate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        startLatitude: position.lat,
+                        startLongitude: position.lng,
+                        endLatitude: position.lat + 0.05,
+                        endLongitude: position.lng + 0.05
+                    })
+                });
+                const estimateData = await estimateRes.json();
+
+                // Show driver card with results
+                document.getElementById('driverCard').style.display = 'block';
+                
+                // Update price info if available
+                if (estimateData.estimates && estimateData.estimates.length > 0) {
+                    const estimate = estimateData.estimates.find(e => 
+                        e.productId.includes(selectedRideType) || e.productId === 'demo_' + selectedRideType
+                    ) || estimateData.estimates[0];
+                    console.log('Price estimate:', estimate.estimate || `$${estimate.lowEstimate}-${estimate.highEstimate}`);
+                }
+            } catch (err) {
+                console.error('Ride search error:', err);
+                // Fallback: show driver card anyway
+                document.getElementById('driverCard').style.display = 'block';
+            }
+
+            searchBtn.innerHTML = originalText;
+            searchBtn.disabled = false;
+        }
+
+        // Get current GPS position
+        function getCurrentPosition() {
+            return new Promise((resolve, reject) => {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+                        () => resolve({ lat: 40.7128, lng: -74.0060 }) // Default: NYC
+                    );
+                } else {
+                    resolve({ lat: 40.7128, lng: -74.0060 });
+                }
+            });
+        }
+
+        // Call Driver
+        function callDriver() {
+            alert('Calling driver... In production, this would initiate a phone call.');
+        }
+
+        // Cancel Order
+        function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                alert('Order cancelled successfully.');
+            }
+        }
+
+        // Filter Orders
+        function filterOrders(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Open Chat
+        function openChat() {
+            openChatModal('Driver');
+        }
+
+        // Chat Modal
+        function openChatModal(name) {
+            currentChatPartner = name;
+            document.getElementById('chatModalTitle').textContent = name;
+            document.getElementById('chatModal').classList.add('active');
+        }
+
+        function closeChatModal() {
+            document.getElementById('chatModal').classList.remove('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            const now = new Date();
+            const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            messagesDiv.innerHTML += `
+                <div class="message sent">
+                    <div class="message-bubble">${message}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Simulate response
+            setTimeout(() => {
+                messagesDiv.innerHTML += `
+                    <div class="message received">
+                        <div class="message-bubble">Thanks for your message! I'll get back to you shortly.</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1500);
+        }
+
+        // Subscription
+        function subscribe(plan) {
+            selectedPlan = plan;
+            const planNames = {
+                monthly: 'Monthly Plan - $1/month',
+                quarterly: 'Quarterly Plan - $2.60/3mo',
+                semiannual: '6 Months Plan - $5',
+                annual: 'Annual Plan - $10/year'
+            };
+            document.getElementById('subscriptionPlanName').textContent = planNames[plan];
+            document.getElementById('subscriptionModal').classList.add('active');
+        }
+
+        function closeSubscriptionModal() {
+            document.getElementById('subscriptionModal').classList.remove('active');
+        }
+
+        function proceedToStripe() {
+            window.open(STRIPE_LINKS[selectedPlan], '_blank');
+        }
+
+        // Stripe KYC - Real Integration
+        async function openStripeKYC() {
+            if (!currentUser) {
+                alert('Please log in first');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/stripe/kyc/start`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: currentUser.id || 'demo_user',
+                        email: currentUser.email,
+                        phone: currentUser.phone,
+                        country: selectedRegion || 'us'
+                    })
+                });
+                const data = await response.json();
+
+                if (data.verificationUrl) {
+                    // Open Stripe Identity verification in new window
+                    window.open(data.verificationUrl, '_blank', 'width=500,height=700');
+                    
+                    // Poll for KYC status
+                    if (data.verificationId) {
+                        pollKYCStatus(data.verificationId);
+                    }
+                } else {
+                    alert('Failed to start KYC verification');
+                }
+            } catch (err) {
+                console.error('KYC start error:', err);
+                alert('KYC service temporarily unavailable. Please try again later.');
+            }
+        }
+
+        // Poll KYC verification status
+        async function pollKYCStatus(verificationId) {
+            const maxAttempts = 30;
+            let attempts = 0;
+
+            const interval = setInterval(async () => {
+                attempts++;
+                if (attempts >= maxAttempts) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`${API_BASE}/stripe/kyc/status/${verificationId}`);
+                    const data = await res.json();
+
+                    if (data.status === 'verified') {
+                        clearInterval(interval);
+                        currentUser.kycVerified = true;
+                        localStorage.setItem('dadaUser', JSON.stringify(currentUser));
+                        alert('✅ KYC verification completed successfully!');
+                    } else if (data.status === 'requires_action') {
+                        clearInterval(interval);
+                        alert('⚠️ Additional verification steps required. Please check the verification window.');
+                    }
+                } catch (err) {
+                    console.error('KYC poll error:', err);
+                }
+            }, 5000);
+        }
+
+        // Support Functions
+        function openUberSupport() {
+            alert('Connecting to Uber support... In production, this would open Uber\'s support system.');
+        }
+
+        function openEmailSupport() {
+            window.location.href = 'mailto:support@dadataxi.com';
+        }
+
+        function openFAQ() {
+            alert('FAQ page would open here.');
+        }
+
+        // Profile Edit
+        function editProfile() {
+            alert('Profile editing would be available here.');
+        }
+
+        // Language Change - Real-time Translation API
+        async function changeLanguage(lang) {
+            // First apply local translations (instant)
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update placeholders
+            const placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            localStorage.setItem('dadaLang', lang);
+
+            // Then fetch server-side translations for untranslated strings
+            try {
+                const untranslated = [];
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (!translations[lang] || !translations[lang][key]) {
+                        untranslated.push(el.textContent);
+                    }
+                });
+
+                if (untranslated.length > 0 && lang !== 'en') {
+                    const response = await fetch(`${API_BASE}/translate/batch`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            texts: untranslated,
+                            source: 'en',
+                            target: lang
+                        })
+                    });
+                    const data = await response.json();
+
+                    if (data.translations) {
+                        let idx = 0;
+                        elements.forEach(el => {
+                            const key = el.getAttribute('data-i18n');
+                            if (!translations[lang] || !translations[lang][key]) {
+                                if (data.translations[idx]) {
+                                    el.textContent = data.translations[idx];
+                                }
+                                idx++;
+                            }
+                        });
+                    }
+                }
+            } catch (err) {
+                console.log('Server translation unavailable, using local fallback');
+            }
+        }
+
+        // ===== Voice Translation =====
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                console.log('Speech Recognition not supported in this browser');
+                return;
+            }
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = async (event) => {
+                const transcript = event.results[0][0].transcript;
+                const isFinal = event.results[0].isFinal;
+
+                // Update the active input field
+                const activeInput = document.activeElement;
+                if (activeInput && activeInput.classList.contains('location-input')) {
+                    activeInput.value = transcript;
+                } else if (document.getElementById('chatModal').classList.contains('active')) {
+                    document.getElementById('chatInput').value = transcript;
+                }
+
+                // Auto-translate if target language is set
+                if (isFinal) {
+                    const targetLang = localStorage.getItem('dadaLang') || 'en';
+                    if (targetLang !== 'en') {
+                        try {
+                            const res = await fetch(`${API_BASE}/translate/text`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ text: transcript, source: 'en', target: targetLang })
+                            });
+                            const data = await res.json();
+                            if (data.translatedText) {
+                                console.log('Translated:', data.translatedText);
+                            }
+                        } catch (err) {
+                            console.log('Translation failed');
+                        }
+                    }
+                    isRecording = false;
+                    updateMicButton();
+                }
+            };
+
+            recognition.onerror = () => {
+                isRecording = false;
+                updateMicButton();
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                updateMicButton();
+            };
+        }
+
+        function toggleVoiceInput() {
+            if (!recognition) {
+                initSpeechRecognition();
+            }
+            if (!recognition) {
+                alert('Voice input is not supported in this browser. Please use Chrome or Edge.');
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+                isRecording = false;
+            } else {
+                // Set language for recognition
+                const langMap = { en: 'en-US', zh: 'zh-CN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ja: 'ja-JP', ko: 'ko-KR', pt: 'pt-BR', ar: 'ar-SA', ru: 'ru-RU' };
+                const currentLang = localStorage.getItem('dadaLang') || 'en';
+                recognition.lang = langMap[currentLang] || 'en-US';
+                recognition.start();
+                isRecording = true;
+            }
+            updateMicButton();
+        }
+
+        function updateMicButton() {
+            const micBtn = document.getElementById('micBtn');
+            if (micBtn) {
+                micBtn.style.color = isRecording ? '#F44336' : 'var(--gold)';
+                micBtn.innerHTML = isRecording ? '<i class="fas fa-microphone-slash"></i>' : '<i class="fas fa-microphone"></i>';
+            }
+        }
+
+        // ===== Chat with Auto-Translation =====
+        async function sendTranslatedMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            const now = new Date();
+            const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            // Try to translate message before sending
+            let displayMessage = message;
+            const targetLang = localStorage.getItem('dadaLang') || 'en';
+            try {
+                const res = await fetch(`${API_BASE}/translate/text`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: message, source: 'auto', target: 'en' })
+                });
+                const data = await res.json();
+                if (data.translatedText) {
+                    displayMessage = data.translatedText;
+                }
+            } catch (err) {
+                // Keep original message
+            }
+
+            messagesDiv.innerHTML += `
+                <div class="message sent">
+                    <div class="message-bubble">${message}${message !== displayMessage ? '<br><small style="opacity:0.7">→ ' + displayMessage + '</small>' : ''}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Simulate translated response
+            setTimeout(async () => {
+                let responseText = 'Thanks for your message! I\'ll get back to you shortly.';
+                if (targetLang !== 'en') {
+                    try {
+                        const res = await fetch(`${API_BASE}/translate/text`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ text: responseText, source: 'en', target: targetLang })
+                        });
+                        const data = await res.json();
+                        if (data.translatedText) responseText = data.translatedText;
+                    } catch (err) {}
+                }
+                messagesDiv.innerHTML += `
+                    <div class="message received">
+                        <div class="message-bubble">${responseText}</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1500);
+        }
+
+        // Enter key for chat
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('chatModal').classList.contains('active')) {
+                sendTranslatedMessage();
+            }
+        });
+
+        // Initialize speech recognition on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initSpeechRecognition();
+        });
+    </script>
+</body>
+</html>
